@@ -191,6 +191,7 @@ export default function Table({
                       backgroundColor: "#2f68adb3",
                     }}
                     onClick={openEditor}
+                    aria-label="Edit table"
                   />
                   <Popover
                     key={tableData.id}
@@ -243,6 +244,22 @@ export default function Table({
                           )}
                         </div>
                         <Button
+                          icon={<IconMinus />}
+                          type="warning"
+                          block
+                          style={{ marginTop: "8px" }}
+                          onClick={() => {
+                            if (layout.readOnly) return;
+                            tableData.fields.forEach((field) =>
+                              deleteField(field, tableData.id),
+                            );
+                          }}
+                          disabled={layout.readOnly || tableData.fields.length === 0}
+                          aria-label="Delete all fields"
+                        >
+                          Delete all fields
+                        </Button>
+                        <Button
                           icon={<IconDeleteStroked />}
                           type="danger"
                           block
@@ -267,6 +284,7 @@ export default function Table({
                         backgroundColor: "#808080b3",
                         color: "white",
                       }}
+                      aria-label="Table actions"
                     />
                   </Popover>
                 </div>
